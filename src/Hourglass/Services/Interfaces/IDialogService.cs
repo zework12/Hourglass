@@ -28,6 +28,9 @@ public interface IDialogService
     /// <summary>Opens the achievement manager for one account.</summary>
     void ShowAchievements(AccountViewModel account);
 
+    /// <summary>Brings up the Discord window; a run goes on after it is closed.</summary>
+    void ShowDiscord();
+
     /// <summary>Offers the update. True when the new build is staged and we must restart.</summary>
     bool ShowUpdate(UpdateInfo update);
 

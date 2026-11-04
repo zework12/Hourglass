@@ -24,6 +24,7 @@ public sealed class MainViewModel : ViewModelBase, IBoostController, IAccountDat
     private readonly UpdateService _updates;
     private readonly SteamRuntime _runtime;
     private readonly SleepBlocker _sleepBlocker;
+    private readonly DiscordFarmService _discordFarm;
     private readonly Dictionary<string, SessionState> _notifiedStates = new(StringComparer.OrdinalIgnoreCase);
     private readonly Func<string, SteamBoostSession> _sessionFactory;
     private readonly DispatcherTimer _timer;
@@ -38,6 +39,7 @@ public sealed class MainViewModel : ViewModelBase, IBoostController, IAccountDat
     private long _lastTickStamp = Stopwatch.GetTimestamp();
     private DateTime _nextBotCheckUtc = DateTime.MinValue;
     private string _statusText = "";
+    private string _discordButtonText = "Discord";
     private bool _disposed;
 
     public MainViewModel(
@@ -53,6 +55,7 @@ public sealed class MainViewModel : ViewModelBase, IBoostController, IAccountDat
         UpdateService updates,
         SteamRuntime runtime,
         SleepBlocker sleepBlocker,
+        DiscordFarmService discordFarm,
         Func<string, SteamBoostSession> sessionFactory)
     {
         _store = store;
@@ -67,10 +70,12 @@ public sealed class MainViewModel : ViewModelBase, IBoostController, IAccountDat
         _updates = updates;
         _runtime = runtime;
         _sleepBlocker = sleepBlocker;
+        _discordFarm = discordFarm;
         _sessionFactory = sessionFactory;
 
         AddAccountCommand = new AsyncRelayCommand(_ => AddAccountAsync());
         OpenSettingsCommand = new RelayCommand(_ => _dialogs.ShowSettings(this, this));
+        OpenDiscordCommand = new RelayCommand(_ => _dialogs.ShowDiscord());
         OpenUpdateCommand = new RelayCommand(_ => OfferUpdate(), _ => HasUpdate);
         StartAllCommand = new AsyncRelayCommand(_ => StartAllAsync(), _ => Accounts.Any(a => !a.IsRunning));
         StopAllCommand = new AsyncRelayCommand(_ => StopAllAsync(), _ => Accounts.Any(a => a.IsRunning));
@@ -104,6 +109,7 @@ public sealed class MainViewModel : ViewModelBase, IBoostController, IAccountDat
 
     public ICommand AddAccountCommand { get; }
     public ICommand OpenSettingsCommand { get; }
+    public ICommand OpenDiscordCommand { get; }
     public ICommand OpenUpdateCommand { get; }
     public ICommand StartAllCommand { get; }
     public ICommand StopAllCommand { get; }
@@ -126,6 +132,12 @@ public sealed class MainViewModel : ViewModelBase, IBoostController, IAccountDat
     {
         get => _statusText;
         private set => SetProperty(ref _statusText, value);
+    }
+
+    public string DiscordButtonText
+    {
+        get => _discordButtonText;
+        private set => SetProperty(ref _discordButtonText, value);
     }
 
     public bool MinimizeToTray
@@ -688,7 +700,9 @@ public sealed class MainViewModel : ViewModelBase, IBoostController, IAccountDat
             : $"Аккаунтов: {Accounts.Count} · накрутка: {boosting} · {clientText}";
 
         // Called from the UI thread only, which is what the hold is tied to.
-        _sleepBlocker.Hold(boosting > 0 && _store.Config.PreventSleepWhileBoosting);
+        _sleepBlocker.Hold((boosting > 0 || _discordFarm.IsRunning) && _store.Config.PreventSleepWhileBoosting);
+
+        DiscordButtonText = _discordFarm.IsRunning ? "Discord · идёт" : "Discord";
 
         var trayStatus = attention > 0 ? TrayStatus.Attention
             : boosting > 0 ? TrayStatus.Active

@@ -13,19 +13,23 @@ public sealed class DialogService : IDialogService
     private readonly IConfigStore _store;
     private readonly TelegramBotService _telegram;
     private readonly UpdateService _updates;
+    private readonly Func<DiscordViewModel> _discord;
+    private DiscordWindow? _discordWindow;
 
     public DialogService(
         SteamLoginService loginService,
         IAppLogger logger,
         IConfigStore store,
         TelegramBotService telegram,
-        UpdateService updates)
+        UpdateService updates,
+        Func<DiscordViewModel> discord)
     {
         _loginService = loginService;
         _logger = logger;
         _store = store;
         _telegram = telegram;
         _updates = updates;
+        _discord = discord;
     }
 
     public Task<LoginResult?> ShowLoginAsync(string? presetUsername, string? guardData, Uri? proxy, bool webSocketOnly)
@@ -101,6 +105,19 @@ public sealed class DialogService : IDialogService
     {
         var window = new ProxyWindow(account) { Owner = ResolveOwner() };
         window.ShowDialog();
+    }
+
+    public void ShowDiscord()
+    {
+        // Not modal: it is meant to stay open beside the main window for hours.
+        if (_discordWindow is null)
+        {
+            _discordWindow = new DiscordWindow(_discord());
+            _discordWindow.Closed += (_, _) => _discordWindow = null;
+            _discordWindow.Show();
+        }
+
+        _discordWindow.Activate();
     }
 
     public void ShowAchievements(AccountViewModel account)

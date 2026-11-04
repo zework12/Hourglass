@@ -50,6 +50,11 @@
                             Style="{StaticResource GhostButton}"
                             Command="{Binding StopAllCommand}"
                             Margin="8,0,0,0" />
+                    <Button Content="{Binding DiscordButtonText}"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding OpenDiscordCommand}"
+                            ToolTip="Значки Discord за игры: «Универсал» и «Время в играх»"
+                            Margin="8,0,0,0" />
                     <Button Content="Настройки"
                             Style="{StaticResource GhostButton}"
                             Command="{Binding OpenSettingsCommand}"

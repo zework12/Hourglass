@@ -1,5 +1,7 @@
 using System.IO;
 using System.IO.Pipes;
+using System.Net;
+using System.Net.Http;
 using System.Windows;
 using System.Windows.Threading;
 using Hourglass.Services;
@@ -129,6 +131,11 @@ public partial class App : Application
         services.AddSingleton<SystemTrayService>();
         services.AddSingleton<SleepBlocker>();
         services.AddSingleton<SessionEndGuard>();
+        services.AddSingleton<DiscordHistory>();
+        services.AddSingleton<DiscordGameCatalog>();
+        services.AddSingleton<DiscordFarmService>();
+        services.AddSingleton<DiscordViewModel>();
+        services.AddSingleton<Func<DiscordViewModel>>(provider => provider.GetRequiredService<DiscordViewModel>);
         services.AddSingleton<IDialogService, DialogService>();
 
         services.AddHttpClient(HttpClients.SteamApi, client =>
@@ -138,6 +145,17 @@ public partial class App : Application
         });
 
         // GitHub rejects requests without a User-Agent and wants the versioned API media type.
+        // The list of games is a 13 MB response on a connection that may well be a slow tunnel.
+        services.AddHttpClient(HttpClients.Discord, client =>
+            {
+                client.DefaultRequestHeaders.Add("User-Agent", "Hourglass");
+                client.Timeout = TimeSpan.FromMinutes(2);
+            })
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                AutomaticDecompression = DecompressionMethods.All
+            });
+
         services.AddHttpClient(HttpClients.GitHub, client =>
         {
             client.DefaultRequestHeaders.Add("User-Agent", "Hourglass-Updater");

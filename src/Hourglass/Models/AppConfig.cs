@@ -22,6 +22,8 @@ public sealed class AppConfig
     public bool ConnectOverWebSocket { get; set; }
 
     public TelegramConfig Telegram { get; set; } = new();
+
+    public DiscordConfig Discord { get; set; } = new();
 }
 
 public sealed class TelegramConfig
@@ -159,4 +161,21 @@ public sealed class ScheduleConfig
     /// account does not connect at exactly the same second forever.
     /// </summary>
     public int JitterMinutes { get; set; } = 10;
+}
+
+/// <summary>What the Discord window was last set to.</summary>
+public sealed class DiscordConfig
+{
+    public int BatchSize { get; set; } = 8;
+    public int HoldSeconds { get; set; } = 15;
+
+    /// <summary>How many games one run goes through; null means all of them.</summary>
+    public int? GameLimit { get; set; }
+
+    public DiscordGameScope Scope { get; set; } = DiscordGameScope.Files;
+
+    /// <summary>Hours of the Game Time farm; null keeps it going until stopped.</summary>
+    public double? FarmHours { get; set; }
+
+    public List<string> FarmGameIds { get; set; } = new();
 }

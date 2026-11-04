@@ -28,4 +28,20 @@
     <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" />
   </ItemGroup>
 
+  <!-- The stand-in Discord sees instead of a game. It stays out of this project because it
+       targets the .NET Framework that comes with Windows, which keeps it a few kilobytes,
+       and the compiler for that comes with Windows too. -->
+  <PropertyGroup>
+    <StubSource>$(MSBuildProjectDirectory)\..\Hourglass.Stub\Stub.cs</StubSource>
+    <StubOutput>$(MSBuildProjectDirectory)\obj\stub.exe</StubOutput>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(StubOutput)" LogicalName="stub.exe" />
+  </ItemGroup>
+
+  <Target Name="BuildStub" BeforeTargets="BeforeBuild" Inputs="$(StubSource)" Outputs="$(StubOutput)">
+    <Exec Command="&quot;$(WINDIR)\Microsoft.NET\Framework64\v4.0.30319\csc.exe&quot; /nologo /target:winexe /optimize+ /out:&quot;$(StubOutput)&quot; &quot;$(StubSource)&quot;" />
+  </Target>
+
 </Project>
