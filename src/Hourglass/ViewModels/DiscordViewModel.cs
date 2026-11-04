@@ -22,6 +22,9 @@ public sealed class DiscordViewModel : ViewModelBase
     private const int ShortestHoldSeconds = 3;
     private const int LongestHoldSeconds = 3600;
 
+    /// <summary>A year: far past any real use, and well inside what a timer can hold.</summary>
+    private const int LongestFarmMinutes = 525_600;
+
     private readonly DiscordGameCatalog _catalog;
     private readonly DiscordFarmService _farm;
     private readonly DiscordHistory _history;
@@ -35,7 +38,8 @@ public sealed class DiscordViewModel : ViewModelBase
     private string _batchSizeText;
     private string _holdSecondsText;
     private string _limitText;
-    private string _farmHoursText;
+    private string _farmHoursText = "";
+    private string _farmMinutesText = "";
     private string _search = "";
     private string _status = "";
     private bool _isStatusBad;
@@ -58,7 +62,7 @@ public sealed class DiscordViewModel : ViewModelBase
         _batchSizeText = config.BatchSize.ToString(CultureInfo.InvariantCulture);
         _holdSecondsText = config.HoldSeconds.ToString(CultureInfo.InvariantCulture);
         _limitText = config.GameLimit?.ToString(CultureInfo.InvariantCulture) ?? "";
-        _farmHoursText = config.FarmHours?.ToString(CultureInfo.CurrentCulture) ?? "";
+        ShowFarmTime(config.FarmMinutes);
         _scope = config.Scope;
 
         StartCommand = new AsyncRelayCommand(_ => StartAsync(), _ => CanStart);
@@ -158,6 +162,12 @@ public sealed class DiscordViewModel : ViewModelBase
     {
         get => _farmHoursText;
         set => SetProperty(ref _farmHoursText, value);
+    }
+
+    public string FarmMinutesText
+    {
+        get => _farmMinutesText;
+        set => SetProperty(ref _farmMinutesText, value);
     }
 
     public string Search
@@ -384,12 +394,12 @@ public sealed class DiscordViewModel : ViewModelBase
             return;
         }
 
-        var hours = ParseHours(FarmHoursText);
-        FarmHoursText = hours?.ToString(CultureInfo.CurrentCulture) ?? "";
+        var minutes = ParseFarmMinutes(FarmHoursText, FarmMinutesText);
+        ShowFarmTime(minutes);
 
         SaveSettings();
         SetStatus("", isBad: false);
-        _farm.StartHours(PickedGames.ToList(), hours is { } value ? TimeSpan.FromHours(value) : null);
+        _farm.StartHours(PickedGames.ToList(), minutes is { } value ? TimeSpan.FromMinutes(value) : null);
     }
 
     /// <summary>Games the run would go through, in Discord's order, history left out.</summary>
@@ -417,7 +427,7 @@ public sealed class DiscordViewModel : ViewModelBase
         config.HoldSeconds = ParseInt(HoldSecondsText, 15, ShortestHoldSeconds, LongestHoldSeconds);
         config.GameLimit = int.TryParse(LimitText, out var limit) && limit > 0 ? limit : null;
         config.Scope = _scope;
-        config.FarmHours = ParseHours(FarmHoursText);
+        config.FarmMinutes = ParseFarmMinutes(FarmHoursText, FarmMinutesText);
         config.FarmGameIds = PickedGames.Select(game => game.Id).ToList();
 
         _store.Save();
@@ -573,11 +583,29 @@ public sealed class DiscordViewModel : ViewModelBase
     private static int ParseInt(string text, int fallback, int minimum, int maximum) =>
         Math.Clamp(int.TryParse(text, out var value) ? value : fallback, minimum, maximum);
 
-    /// <summary>Takes "1,5" and "1.5" alike. Anything else means no time limit.</summary>
-    private static double? ParseHours(string text) =>
-        double.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var hours) && hours > 0
-            ? hours
-            : null;
+    /// <summary>
+    /// Adds the two fields up. Both empty means no time limit, which is why anything
+    /// that is not a positive number counts as nothing rather than as an error.
+    /// </summary>
+    private static int? ParseFarmMinutes(string hours, string minutes)
+    {
+        var total = Math.Round(ParseAmount(hours) * 60 + ParseAmount(minutes));
+
+        return total > 0 ? (int)Math.Min(total, LongestFarmMinutes) : null;
+    }
+
+    /// <summary>Takes "1,5" and "1.5" alike.</summary>
+    private static double ParseAmount(string text) =>
+        double.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var amount) && amount > 0
+            ? amount
+            : 0;
+
+    /// <summary>Spreads a total back over the fields, so 90 minutes reads as 1 and 30.</summary>
+    private void ShowFarmTime(int? minutes)
+    {
+        FarmHoursText = minutes >= 60 ? (minutes / 60).ToString()! : "";
+        FarmMinutesText = minutes % 60 > 0 ? (minutes % 60).ToString()! : "";
+    }
 
     private static void Requery() => CommandManager.InvalidateRequerySuggested();
 }

@@ -266,8 +266,8 @@ public sealed class DiscordFarmService : IDisposable
         }
 
         return failed == 0
-            ? $"Готово: Discord показали {Plural.Games(done)}. Значок обновляется до суток."
-            : $"Готово: Discord показали {Plural.Games(done - failed)}, не запустилось {failed}. Значок обновляется до суток.";
+            ? $"Готово: Discord показали {Plural.Games(done)}. Значок обновляется раз в 1–2 дня."
+            : $"Готово: Discord показали {Plural.Games(done - failed)}, не запустилось {failed}. Значок обновляется раз в 1–2 дня.";
     }
 
     private async Task<string> RunHoursAsync(List<DiscordGame> set, TimeSpan? duration, CancellationToken token)
@@ -298,7 +298,7 @@ public sealed class DiscordFarmService : IDisposable
                 throw new InvalidOperationException("все игры завершились сами");
         }
 
-        return $"Готово: {Plural.Games(_active.Count)} проработали {TimeFormat.Compact(clock.Elapsed)}.";
+        return $"Готово: фарм длился {TimeFormat.Compact(clock.Elapsed)}, игр в работе: {_active.Count}.";
     }
 
     /// <summary>

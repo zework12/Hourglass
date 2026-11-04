@@ -174,8 +174,8 @@ public sealed class DiscordConfig
 
     public DiscordGameScope Scope { get; set; } = DiscordGameScope.Files;
 
-    /// <summary>Hours of the Game Time farm; null keeps it going until stopped.</summary>
-    public double? FarmHours { get; set; }
+    /// <summary>How long the Game Time farm runs; null keeps it going until stopped.</summary>
+    public int? FarmMinutes { get; set; }
 
     public List<string> FarmGameIds { get; set; } = new();
 }

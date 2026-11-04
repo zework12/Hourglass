@@ -290,9 +290,27 @@
                         </ListBox>
 
                         <StackPanel Grid.Row="2" Margin="4,10,4,4">
-                            <TextBlock Text="СКОЛЬКО ЧАСОВ" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
-                            <TextBox Tag="Пока не остановлю"
-                                     Text="{Binding FarmHoursText, UpdateSourceTrigger=PropertyChanged}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel>
+                                    <TextBlock Text="ЧАСОВ" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+                                    <TextBox Text="{Binding FarmHoursText, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="МИНУТ" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+                                    <TextBox Text="{Binding FarmMinutesText, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Text="Оба поля пустые — пока не остановите."
+                                       Style="{StaticResource MetricText}"
+                                       Margin="0,8,0,0" />
                         </StackPanel>
                     </Grid>
                 </Border>
