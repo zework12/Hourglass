@@ -19,7 +19,7 @@ public sealed record UpdateInfo(Version Version, string Tag, string Notes, strin
 /// </summary>
 public sealed class UpdateService
 {
-    private const string Repository = "KinDArs109/Hourglass";
+    private const string Repository = "zework12/Hourglass";
     private const string AssetName = "Hourglass.exe";
 
     private readonly IHttpClientFactory _httpClientFactory;
