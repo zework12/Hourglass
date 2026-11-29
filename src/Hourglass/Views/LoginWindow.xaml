@@ -30,14 +30,14 @@
 
             <!-- Step: credentials -->
             <StackPanel Visibility="{Binding IsCredentialsStep, Converter={StaticResource BoolToVisibility}}">
-                <TextBlock Text="ЛОГИН" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+                <TextBlock Text="Логин" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
                 <TextBox x:Name="UsernameInput"
                          Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
                          IsReadOnly="{Binding IsUsernameLocked}"
                          Tag="Логин Steam"
                          Margin="0,0,0,14" />
 
-                <TextBlock Text="ПАРОЛЬ" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+                <TextBlock Text="Пароль" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
                 <PasswordBox x:Name="PasswordInput" Margin="0,0,0,4" />
             </StackPanel>
 
@@ -73,7 +73,7 @@
                 </StackPanel>
 
                 <StackPanel Visibility="{Binding IsCodePrompt, Converter={StaticResource BoolToVisibility}}">
-                    <TextBlock Text="КОД STEAM GUARD" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+                    <TextBlock Text="Код Steam Guard" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
                     <TextBox x:Name="GuardCodeInput"
                              Text="{Binding GuardCode, UpdateSourceTrigger=PropertyChanged}"
                              Tag="Например, K4X9P"

@@ -22,7 +22,7 @@
                        Margin="0,6,0,16"
                        Text="Этот аккаунт будет подключаться к Steam через указанный адрес — и вход, и накрутка. Пустое поле означает, что он идёт напрямую, как и всё остальное на компьютере." />
 
-            <TextBlock Text="АДРЕС ПРОКСИ" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+            <TextBlock Text="Адрес прокси" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />

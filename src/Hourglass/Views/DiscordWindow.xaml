@@ -49,7 +49,7 @@
                     </Style>
                 </Border.Style>
 
-                <TextBlock Text="{Binding DiscordStateText}" FontSize="12" FontWeight="SemiBold">
+                <TextBlock Text="{Binding DiscordStateText}" FontSize="12" FontWeight="Medium">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
                             <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
@@ -68,8 +68,8 @@
             <Border Background="{StaticResource SurfaceAltBrush}"
                     BorderBrush="{StaticResource BorderBrush}"
                     BorderThickness="1"
-                    CornerRadius="9"
-                    Padding="3"
+                    CornerRadius="12"
+                    Padding="4"
                     HorizontalAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                     <RadioButton Style="{StaticResource Segment}"
@@ -121,29 +121,29 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel>
-                            <TextBlock Text="ИГР ЗА РАЗ, ДО 20" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+                            <TextBlock Text="Игр за раз, до 20" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
                             <TextBox Text="{Binding BatchSizeText, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
 
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="СЕКУНД НА ПАРТИЮ" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+                            <TextBlock Text="Секунд на партию" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
                             <TextBox Text="{Binding HoldSecondsText, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
 
                         <StackPanel Grid.Column="4">
-                            <TextBlock Text="СКОЛЬКО ИГР ВСЕГО" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+                            <TextBlock Text="Сколько игр всего" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
                             <TextBox Tag="Все"
                                      Text="{Binding LimitText, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                     </Grid>
 
-                    <TextBlock Text="КАКИЕ ИГРЫ" Style="{StaticResource SectionHeaderText}" Margin="0,16,0,6" />
+                    <TextBlock Text="Какие игры" Style="{StaticResource SectionHeaderText}" Margin="0,16,0,6" />
 
                     <Border Background="{StaticResource SurfaceAltBrush}"
                             BorderBrush="{StaticResource BorderBrush}"
                             BorderThickness="1"
-                            CornerRadius="9"
-                            Padding="3"
+                            CornerRadius="12"
+                            Padding="4"
                             HorizontalAlignment="Left">
                         <StackPanel Orientation="Horizontal">
                             <RadioButton Style="{StaticResource Segment}"
@@ -171,7 +171,7 @@
 
                     <TextBlock Text="{Binding PlanText}"
                                TextWrapping="Wrap"
-                               FontWeight="SemiBold" />
+                               FontWeight="Medium" />
 
                     <Grid Margin="0,8,0,0">
                         <TextBlock Text="{Binding HistoryText}"
@@ -225,7 +225,7 @@
 
                                         <StackPanel>
                                             <TextBlock Text="{Binding Name}"
-                                                       FontWeight="SemiBold"
+                                                       FontWeight="Medium"
                                                        TextTrimming="CharacterEllipsis" />
                                             <TextBlock Text="{Binding Caption}"
                                                        Style="{StaticResource MetricText}"
@@ -256,7 +256,7 @@
                         </Grid.RowDefinitions>
 
                         <TextBlock Text="{Binding PickedText}"
-                                   FontWeight="SemiBold"
+                                   FontWeight="Medium"
                                    Margin="4,8,0,12" />
 
                         <ListBox Grid.Row="1"
@@ -298,17 +298,17 @@
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel>
-                                    <TextBlock Text="ЧАСОВ" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+                                    <TextBlock Text="Часов" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
                                     <TextBox Text="{Binding FarmHoursText, UpdateSourceTrigger=PropertyChanged}" />
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="МИНУТ" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+                                    <TextBlock Text="Минут" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
                                     <TextBox Text="{Binding FarmMinutesText, UpdateSourceTrigger=PropertyChanged}" />
                                 </StackPanel>
                             </Grid>
 
-                            <TextBlock Text="Оба поля пустые — пока не остановите."
+                            <TextBlock Text="Оба поля пустые — пока не остановите"
                                        Style="{StaticResource MetricText}"
                                        Margin="0,8,0,0" />
                         </StackPanel>
@@ -326,7 +326,7 @@
 
                     <StackPanel>
                         <TextBlock Text="{Binding ProgressHeadline}"
-                                   FontWeight="SemiBold"
+                                   FontWeight="Medium"
                                    TextWrapping="Wrap" />
                         <ProgressBar Style="{StaticResource ThinProgress}"
                                      Value="{Binding ProgressValue, Mode=OneWay}"
@@ -336,7 +336,7 @@
                                    TextWrapping="Wrap"
                                    TextTrimming="None"
                                    Margin="0,8,0,0" />
-                        <TextBlock Text="СЕЙЧАС ЗАПУЩЕНО"
+                        <TextBlock Text="Сейчас запущено"
                                    Style="{StaticResource SectionHeaderText}"
                                    Margin="0,16,0,6"
                                    Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />

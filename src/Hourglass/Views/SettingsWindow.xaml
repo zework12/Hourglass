@@ -27,21 +27,21 @@
             <Border Style="{StaticResource InsetCard}" Padding="16" Margin="0,0,0,14">
                 <StackPanel>
                     <TextBlock Style="{StaticResource MetricText}" TextWrapping="Wrap" TextTrimming="None">
-                        <Run Text="1." FontWeight="SemiBold" />
+                        <Run Text="1." FontWeight="Medium" />
                         <Run Text="В Telegram напишите @BotFather, отправьте /newbot и заберите токен." />
                     </TextBlock>
                     <TextBlock Style="{StaticResource MetricText}" TextWrapping="Wrap" TextTrimming="None" Margin="0,6,0,0">
-                        <Run Text="2." FontWeight="SemiBold" />
+                        <Run Text="2." FontWeight="Medium" />
                         <Run Text="Вставьте токен сюда и нажмите «Проверить и включить»." />
                     </TextBlock>
                     <TextBlock Style="{StaticResource MetricText}" TextWrapping="Wrap" TextTrimming="None" Margin="0,6,0,0">
-                        <Run Text="3." FontWeight="SemiBold" />
+                        <Run Text="3." FontWeight="Medium" />
                         <Run Text="Напишите своему боту команду привязки — она появится ниже." />
                     </TextBlock>
                 </StackPanel>
             </Border>
 
-            <TextBlock Text="ТОКЕН БОТА" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
+            <TextBlock Text="Токен бота" Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
             <Grid Margin="0,0,0,14">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -56,7 +56,7 @@
                         Margin="8,0,0,0" />
             </Grid>
 
-            <TextBlock Text="ПРОКСИ ДЛЯ БОТА (ЕСЛИ TELEGRAM НЕ ОТКРЫВАЕТСЯ)"
+            <TextBlock Text="Прокси для бота, если Telegram не открывается"
                        Style="{StaticResource SectionHeaderText}" Margin="0,0,0,6" />
             <TextBox Text="{Binding BotProxy, UpdateSourceTrigger=LostFocus}"
                      Tag="host:port или socks5://user:pass@host:port"

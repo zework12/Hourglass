@@ -110,7 +110,7 @@
 
                                     <StackPanel Grid.Column="1" Margin="12,0,0,0">
                                         <TextBlock Text="{Binding Title}"
-                                                   FontWeight="SemiBold"
+                                                   FontWeight="Medium"
                                                    TextTrimming="CharacterEllipsis">
                                             <TextBlock.Style>
                                                 <!-- The ones Steam will not let us set are dimmed, so the
